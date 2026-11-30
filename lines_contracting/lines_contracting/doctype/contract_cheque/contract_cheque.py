@@ -78,7 +78,7 @@ class ContractCheque(Document):
 				frappe.db.set_value('Contract Cheque', self.name, 'ignore_deducted_gl_entry', True)#,update_modified=False)
 
 			
-			frappe.db.commit()
+			pass  # v16: removed frappe.db.commit() inside doc hook
 			self.reload()
 
 		if cheque_status == "Deducted":
@@ -145,7 +145,7 @@ class ContractCheque(Document):
 			if submit:
 				jv.submit()
 
-		frappe.db.commit()
+		pass  # v16: removed frappe.db.commit() inside doc hook
 		message = """<a href="%s" target="_blank">%s</a>""" % (frappe.utils.get_url_to_form("Journal Entry", jv.name), jv.name)
 		usr_message= _("Journal Entry {0} created").format(comma_and(message))
 		msgprint(usr_message)

@@ -63,7 +63,7 @@ class FinishingContract(Document):
 
 			#print (str(pymt.due_date),str(pymt.payment_amount))
 
-		frappe.db.commit()
+		pass  # v16: removed frappe.db.commit() inside doc hook
 
 	def make_journal_entry(self, account1, account2, amount, posting_date=None, party_type=None, party=None, cost_center=None, 
 							save=True, submit=False):
@@ -97,7 +97,7 @@ class FinishingContract(Document):
 			if submit:
 				jv.submit()
 
-		frappe.db.commit()
+		pass  # v16: removed frappe.db.commit() inside doc hook
 		message = """<a href="%s" target="_blank">%s</a>""" % (frappe.utils.get_url_to_form("Journal Entry", jv.name), jv.name)
 		usr_message= _("Journal Entry {0} created").format(comma_and(message))
 		msgprint(usr_message)
